@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trees of Hyderabad — Botanical Index</title>
+    <meta name="description" content="A hand-crafted botanical index, canopy atlas, and shade estimator documenting native and heritage trees of Hyderabad. Created equally by CMR School, Kundapally and Oro." />
+    <meta property="og:title" content="Trees of Hyderabad" />
+    <meta property="og:description" content="A hand-crafted botanical index, canopy atlas, and shade estimator documenting native and heritage trees of Hyderabad." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand-mark" href="index.html">Trees of Hyderabad</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="siteNav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html" aria-current="page">Index</a>
+          <a class="nav-link" href="canopy.html">Canopy</a>
+          <a class="nav-link" href="estimator.html">Estimator</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <a class="header-cta" href="estimator.html">Plan Canopy</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Asymmetric Herbarium Folio Hero -->
+      <section class="hero-folio">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div>
+              <p class="kicker">Deccan Botanical Index · Hyderabad Field Archive</p>
+              <h1 class="display-title">Field index to the living canopy of Hyderabad</h1>
+              <p class="hero-summary">
+                A botanical record of native dry-deciduous stalwarts, flowering summer avenues, and heritage figs growing across granite ridges, lake bunds, and neighbourhood courtyards from KBR Park to Kundapally.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#catalogue">Browse species index</a>
+                <a class="btn btn-quiet" href="canopy.html">Explore canopy atlas</a>
+              </div>
+            </div>
+
+            <div class="hero-colophon">
+              <span>Joint civic project by <strong>CMR School, Kundapally</strong></span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span><strong>Powered by Oroindia.com</strong></span>
+            </div>
+          </div>
+
+          <figure class="mounted-plate leaf-fade">
+            <div class="mounted-plate-frame leaf-fade-media">
+              <img
+                src="src/assets/images/hero_banyan_hyderabad_1798555063440.jpg"
+                alt="Ancient Indian Banyan tree with aerial prop roots beside weathered Deccan granite boulders in Hyderabad morning light"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <figcaption class="plate-caption">
+              <span class="plate-caption-title">Plate 01 — Ficus benghalensis</span>
+              <span>Indian Banyan · Granite ridge habitat</span>
+            </figcaption>
+            <svg class="leaf-vein-mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M26 6 C14 6 7 14 6 26 C18 25 26 18 26 6 Z"></path>
+              <path d="M6 26 L21 11"></path>
+              <path d="M12 20 L12 14 M17 15 L17 10 M14 22 L20 21"></path>
+            </svg>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Full-width quiet ledger strip -->
+      <section class="ledger-strip" aria-label="Archive scope summary">
+        <div class="wrap ledger-grid">
+          <div class="ledger-cell">
+            <span class="ledger-val">14</span>
+            <span class="ledger-label">Documented species plates</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-val">6</span>
+            <span class="ledger-label">Mapped canopy corridors</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-val">12</span>
+            <span class="ledger-label">Months of bloom phenology</span>
+          </div>
+          <div class="ledger-cell">
+            <span class="ledger-val">3</span>
+            <span class="ledger-label">Local names per sheet (EN / TE / HI)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Seasonal Bloom Calendar -->
+      <section class="bloom-section" aria-labelledby="bloomHeading">
+        <div class="wrap">
+          <div class="bloom-header">
+            <div>
+              <p class="kicker">Phenology Calendar</p>
+              <h2 class="section-title" id="bloomHeading">Filter the index by flowering month</h2>
+            </div>
+            <p class="meta-line" style="margin:0;">Select any month below to isolate trees blooming or fruiting in Hyderabad then.</p>
+          </div>
+          <div class="bloom-calendar" id="bloomCalendar" role="group" aria-label="Select a month to filter blooming species"></div>
+        </div>
+      </section>
+
+      <!-- Interactive Botanical Index Catalogue -->
+      <section class="index-section" id="catalogue" aria-labelledby="indexHeading">
+        <div class="wrap">
+          <div class="index-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter species by category">
+              <button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">All Species</button>
+              <button type="button" class="filter-tab" data-filter="native" aria-pressed="false">Native Deccan</button>
+              <button type="button" class="filter-tab" data-filter="avenue" aria-pressed="false">Heritage Avenue</button>
+              <button type="button" class="filter-tab" data-filter="flowering" aria-pressed="false">Flowering</button>
+              <button type="button" class="filter-tab" data-filter="shade" aria-pressed="false">Shade</button>
+            </div>
+
+            <div class="search-controls">
+              <label class="sr-only" for="speciesSearch">Search species</label>
+              <input
+                type="search"
+                id="speciesSearch"
+                class="search-input"
+                placeholder="Search common, Telugu, or Latin..."
+                autocomplete="off"
+              />
+              <label class="sr-only" for="speciesSort">Sort species</label>
+              <select id="speciesSort" class="select-input">
+                <option value="alpha">Sort: A–Z</option>
+                <option value="canopy">Sort: Widest crown</option>
+                <option value="bloom">Sort: Earliest bloom</option>
+                <option value="accession">Sort: Accession no.</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="result-meta">
+            <div>
+              <h2 class="sr-only" id="indexHeading">Botanical specimen catalogue</h2>
+              <span id="resultCount" class="mono-num">14 of 14 documented species</span>
+              <span id="activeFilterNote" style="margin-left:10px;color:var(--neem);font-weight:500;"></span>
+            </div>
+            <button type="button" class="btn-quiet" id="clearFiltersBtn" hidden>Reset filters</button>
+          </div>
+
+          <div class="specimen-grid" id="specimenGrid" aria-live="polite">
+            <noscript>
+              <p>Enable JavaScript to search, filter, and open detailed botanical specimen sheets.</p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Accessible Specimen Sheet Modal -->
+    <div class="modal-backdrop" id="specimenModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <p class="kicker mono-num" id="modalAccession" style="margin-bottom:6px;">HYD-001</p>
+            <h2 class="section-title" id="modalTitle" style="font-size:1.75rem;">Indian Banyan</h2>
+            <p class="specimen-latin" id="modalLatin" style="font-size:1.02rem;margin-top:4px;">Ficus benghalensis</p>
+          </div>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close specimen sheet">&times;</button>
+        </div>
+
+        <div class="modal-content">
+          <div>
+            <div class="modal-visual" id="modalVisual"></div>
+            <div style="margin-top:16px;">
+              <span style="font-size:0.8rem;color:var(--ink-muted);display:block;">Flowering &amp; fruiting window · <span id="modalBloomText" style="color:var(--ink);"></span></span>
+              <div class="calendar-bars" id="modalCalendar" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <p id="modalSummary" style="margin:0;line-height:1.65;color:var(--ink-body);"></p>
+            <p id="modalEcology" style="margin:0;font-size:0.93rem;line-height:1.6;color:var(--ink-muted);"></p>
+
+            <dl class="modal-dl" style="padding-top:12px;border-top:1px solid var(--rule);">
+              <dt>Local names</dt>
+              <dd id="modalVernacular"></dd>
+              <dt>Origin</dt>
+              <dd id="modalOrigin"></dd>
+              <dt>Typical size</dt>
+              <dd id="modalDimensions" class="mono-num"></dd>
+              <dt>Where to see</dt>
+              <dd id="modalLocations"></dd>
+            </dl>
+
+            <div style="margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:12px;">
+              <a class="btn btn-primary" id="modalEstimatorLink" href="estimator.html">Estimate shade for this species</a>
+              <a class="btn btn-secondary" href="canopy.html">View city canopy atlas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand-mark" href="index.html">Trees of Hyderabad</a>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Botanical Index</a>
+            <a href="canopy.html">Canopy Atlas</a>
+            <a href="estimator.html">Shade Estimator</a>
+            <a href="about.html">About &amp; Credits</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-pair" aria-label="Project credits">
+          <div class="footer-credit-cell">CMR School, Kundapally</div>
+          <div class="footer-credit-cell">
+            <a class="footer-credit-link" href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>Botanical index &amp; educational field guide for Hyderabad's urban flora.</span>
+          <span>Equal partnership · Community &amp; student learning edition.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

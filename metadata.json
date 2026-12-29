@@ -1,0 +1,6 @@
+{
+  "name": "Trees of Hyderabad",
+  "description": "A hand-crafted botanical index, canopy atlas, and shade estimator documenting native and heritage trees of Hyderabad. Created equally by CMR School, Kundapally and Oro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

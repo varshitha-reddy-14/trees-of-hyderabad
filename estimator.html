@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shade Estimator — Trees of Hyderabad</title>
+    <meta name="description" content="Estimate projected shade area, annual carbon absorption, rainfall interception, and planting spacing for Hyderabad tree species." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand-mark" href="index.html">Trees of Hyderabad</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="siteNav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Index</a>
+          <a class="nav-link" href="canopy.html">Canopy</a>
+          <a class="nav-link" href="estimator.html" aria-current="page">Estimator</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <a class="header-cta" href="index.html">Browse Index</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="estimator-section">
+        <div class="wrap">
+          <p class="kicker">Chapter 03 · Field Calculator</p>
+          <h1 class="display-title">Canopy shade &amp; planting estimator</h1>
+          <p class="section-lead">
+            Compare how species selection, trunk girth, and planting site shape shade coverage, monsoon rainfall interception, and annual carbon uptake. Combine multiple species below to export a school or neighbourhood planting plan CSV.
+          </p>
+
+          <div class="estimator-layout">
+            <!-- Left Input Workbench -->
+            <form class="panel-card" id="estimatorForm" onsubmit="return false;">
+              <div class="field-group">
+                <label class="field-label" for="estSpecies">Tree species</label>
+                <select id="estSpecies" class="select-input" style="width:100%;"></select>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="estCountRange">Number of trees</label>
+                  <span class="field-val" id="estCountLabel">6 trees</span>
+                </div>
+                <input type="range" id="estCountRange" class="range-input" min="1" max="40" value="6" step="1" />
+                <span class="field-hint">Slide from a single courtyard tree up to a 40-tree avenue block.</span>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Quick age stage</span>
+                <div class="stage-group" role="group" aria-label="Select tree maturity stage">
+                  <button type="button" class="stage-btn" data-stage="sapling" aria-pressed="false">
+                    <strong>Sapling</strong>
+                    <span>~3 years · 22 cm girth</span>
+                  </button>
+                  <button type="button" class="stage-btn" data-stage="young" aria-pressed="false">
+                    <strong>Young</strong>
+                    <span>~8 years · 65 cm girth</span>
+                  </button>
+                  <button type="button" class="stage-btn is-active" data-stage="mature" aria-pressed="true">
+                    <strong>Mature</strong>
+                    <span>~18 years · 135 cm girth</span>
+                  </button>
+                  <button type="button" class="stage-btn" data-stage="heritage" aria-pressed="false">
+                    <strong>Heritage</strong>
+                    <span>40+ years · 240 cm girth</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="estGirthRange">Trunk girth at breast height (1.37 m)</label>
+                  <span class="field-val" id="estGirthLabel">135 cm</span>
+                </div>
+                <input type="range" id="estGirthRange" class="range-input" min="15" max="320" value="135" step="5" />
+                <span class="field-hint">Measured around the trunk circumference about shoulder/chest height.</span>
+              </div>
+
+              <div class="field-group" style="margin-bottom:24px;">
+                <label class="field-label" for="estSite">Planting site condition</label>
+                <select id="estSite" class="select-input" style="width:100%;">
+                  <option value="campus" selected>School Courtyard / Campus</option>
+                  <option value="park">Public Park / Unpaved Lawn</option>
+                  <option value="avenue">Roadside Avenue / Paved Footpath</option>
+                  <option value="plot">Residential Plot / Garden</option>
+                </select>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+                <button type="button" class="btn btn-primary" id="addToPlanBtn">Add to planting plan</button>
+                <span id="planFeedback" style="font-size:0.86rem;color:var(--neem);" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+
+            <!-- Right Live Report & Proportional Canopy SVG -->
+            <div class="panel-card" aria-live="polite">
+              <div style="margin-bottom:14px;">
+                <p class="kicker" style="margin-bottom:4px;">Live Estimate</p>
+                <h2 class="section-title" style="font-size:1.35rem;" id="outSpeciesLine">Indian Banyan (Ficus benghalensis)</h2>
+              </div>
+
+              <div class="canopy-preview-box">
+                <svg class="canopy-preview-svg" id="canopyPreviewSvg" viewBox="0 0 520 220" role="img" aria-label="Proportional top-down canopy spread diagram"></svg>
+              </div>
+
+              <div class="estimate-metrics">
+                <div>
+                  <span class="metric-block-val" id="outShade">—</span>
+                  <span class="metric-block-label">Projected overhead shade area</span>
+                </div>
+                <div>
+                  <span class="metric-block-val" id="outCarbon">—</span>
+                  <span class="metric-block-label">Est. annual CO₂ absorption</span>
+                </div>
+                <div>
+                  <span class="metric-block-val" id="outRain">—</span>
+                  <span class="metric-block-label">Est. monsoon rainfall intercepted</span>
+                </div>
+                <div>
+                  <span class="metric-block-val" id="outCooling">—</span>
+                  <span class="metric-block-label">Local midday cooling range</span>
+                </div>
+              </div>
+
+              <p class="formula-note">
+                <strong style="color:var(--ink);">Site guidance:</strong> <span id="outSiteNote"></span><br /><br />
+                Values are indicative educational estimates scaled from typical mature crown spread, trunk girth maturity curve, and site permeability factors. Actual urban growth depends on pit size, watering, pruning, and soil health.
+              </p>
+            </div>
+          </div>
+
+          <!-- Saved Multi-Species Planting Plan -->
+          <section class="plan-section" aria-labelledby="planHeading">
+            <div class="plan-header">
+              <div>
+                <h2 class="section-title" id="planHeading" style="font-size:1.55rem;">Saved planting plan</h2>
+                <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted);">Build a mixed native canopy list for your campus or lane. Saved locally in your browser.</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="button" class="btn btn-secondary" id="exportCsvBtn" disabled>Download CSV</button>
+                <button type="button" class="btn-quiet" id="clearPlanBtn" disabled>Clear plan</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="botanical-table">
+                <thead>
+                  <tr>
+                    <th>Species</th>
+                    <th>Trees</th>
+                    <th>Girth</th>
+                    <th>Est. Shade</th>
+                    <th>Est. CO₂</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="planTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="plan-totals" id="planTotals" hidden></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand-mark" href="index.html">Trees of Hyderabad</a>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Botanical Index</a>
+            <a href="canopy.html">Canopy Atlas</a>
+            <a href="estimator.html">Shade Estimator</a>
+            <a href="about.html">About &amp; Credits</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-pair" aria-label="Project credits">
+          <div class="footer-credit-cell">CMR School, Kundapally</div>
+          <div class="footer-credit-cell">
+            <a class="footer-credit-link" href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>Botanical index &amp; educational field guide for Hyderabad's urban flora.</span>
+          <span>Equal partnership · Community &amp; student learning edition.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

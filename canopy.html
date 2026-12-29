@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canopy Atlas — Trees of Hyderabad</title>
+    <meta name="description" content="Explore Hyderabad's six urban canopy corridors, vertical avenue strata, and interactive student field walk checklist." />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand-mark" href="index.html">Trees of Hyderabad</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="siteNav" aria-label="Primary navigation">
+          <a class="nav-link" href="index.html">Index</a>
+          <a class="nav-link" href="canopy.html" aria-current="page">Canopy</a>
+          <a class="nav-link" href="estimator.html">Estimator</a>
+          <a class="nav-link" href="about.html">About</a>
+        </nav>
+
+        <a class="header-cta" href="estimator.html">Plan Canopy</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Wide Landscape Atlas Header -->
+      <section class="page-hero-wide">
+        <div class="wrap">
+          <p class="kicker">Chapter 02 · Urban Micro-Habitats</p>
+          <h1 class="display-title">Canopy atlas of the Deccan basin</h1>
+          <p class="section-lead">
+            Across rocky hillocks, historic campus boulevards, and lakefront embankments, Hyderabad's trees arrange themselves into distinct cooling corridors. Select a corridor below to read its field survey notes.
+          </p>
+
+          <figure class="wide-banner-frame leaf-fade">
+            <img
+              src="src/assets/images/canopy_avenue_hyderabad_1798555063363.jpg"
+              alt="Vaulted green Rain Tree avenue casting dappled midday shade along a stone park pathway in Hyderabad"
+              referrerpolicy="no-referrer"
+            />
+            <div class="wide-banner-scrim">
+              <div class="wide-banner-caption">
+                <strong style="font-family:var(--font-display);font-size:1.25rem;display:block;">Vaulted Samanea saman avenue</strong>
+                <p>Linked roadside crowns lower afternoon footpath temperatures and create shaded pedestrian routes through hot Deccan summers.</p>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Interactive Schematic Corridor Map + Survey Sheet -->
+      <section class="atlas-section" aria-labelledby="mapHeading">
+        <div class="wrap">
+          <h2 class="section-title" id="mapHeading">Six documented green corridors</h2>
+          <p class="section-lead">Click any marked node on the schematic Deccan map — or use the corridor buttons — to inspect dominant species, elevation, soil character, and canopy density.</p>
+
+          <div class="atlas-grid">
+            <div class="map-board">
+              <svg class="map-svg" viewBox="0 0 640 420" role="img" aria-label="Schematic map of Hyderabad showing six green corridors relative to Hussain Sagar lake and the Musi river">
+                <rect x="1" y="1" width="638" height="418" rx="6" fill="#eff2e9" stroke="rgba(25,35,27,0.12)" />
+
+                <!-- Subtle Deccan granite elevation contour lines -->
+                <path d="M40 90 C130 50 250 110 340 80 C440 45 530 70 600 40" fill="none" stroke="rgba(25,35,27,0.08)" stroke-width="1.2" stroke-dasharray="4 6" />
+                <path d="M25 190 C150 150 230 220 380 180 C490 150 560 190 615 165" fill="none" stroke="rgba(25,35,27,0.08)" stroke-width="1.2" stroke-dasharray="4 6" />
+                <path d="M35 335 C160 310 290 360 440 315 C520 290 580 315 620 295" fill="none" stroke="rgba(25,35,27,0.08)" stroke-width="1.2" stroke-dasharray="4 6" />
+
+                <!-- Musi River ribbon -->
+                <path d="M20 302 C110 292 170 308 260 288 C335 272 415 268 495 276 C550 282 595 268 632 258" fill="none" stroke="#85a6a8" stroke-width="10" stroke-linecap="round" opacity="0.45" />
+                <text x="530" y="294" font-family="sans-serif" font-size="10" fill="#466062" font-style="italic">Musi River</text>
+
+                <!-- Hussain Sagar Lake schematic -->
+                <path d="M298 158 C328 148 362 162 356 196 C348 214 314 218 296 202 C282 188 282 166 298 158 Z" fill="#85a6a8" fill-opacity="0.42" stroke="#5d7f82" stroke-width="1.2" />
+                <text x="324" y="186" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2c4446">Hussain</text>
+                <text x="324" y="197" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2c4446">Sagar</text>
+
+                <!-- Compass indicator -->
+                <g transform="translate(590, 56)" opacity="0.7">
+                  <line x1="0" y1="16" x2="0" y2="-16" stroke="#19231b" stroke-width="1.3" />
+                  <polygon points="0,-20 -4,-11 4,-11" fill="#19231b" />
+                  <text x="0" y="-25" text-anchor="middle" font-family="monospace" font-size="10" fill="#19231b">N</text>
+                </g>
+
+                <!-- Interactive Corridor Pins -->
+                <g class="map-pin is-active" data-corridor="kbr" tabindex="0" role="button" aria-label="Select KBR National Park">
+                  <circle class="pin-ring" cx="195" cy="205" r="17"></circle>
+                  <circle class="pin-core" cx="195" cy="205" r="6"></circle>
+                  <text x="195" y="236" text-anchor="middle">KBR National Park</text>
+                </g>
+
+                <g class="map-pin" data-corridor="ou" tabindex="0" role="button" aria-label="Select Osmania University Campus">
+                  <circle class="pin-ring" cx="468" cy="208" r="17"></circle>
+                  <circle class="pin-core" cx="468" cy="208" r="6"></circle>
+                  <text x="468" y="238" text-anchor="middle">Osmania University</text>
+                </g>
+
+                <g class="map-pin" data-corridor="public" tabindex="0" role="button" aria-label="Select Public Gardens">
+                  <circle class="pin-ring" cx="305" cy="252" r="17"></circle>
+                  <circle class="pin-core" cx="305" cy="252" r="6"></circle>
+                  <text x="305" y="280" text-anchor="middle">Public Gardens</text>
+                </g>
+
+                <g class="map-pin" data-corridor="tankbund" tabindex="0" role="button" aria-label="Select Tank Bund and Necklace Road">
+                  <circle class="pin-ring" cx="364" cy="176" r="17"></circle>
+                  <circle class="pin-core" cx="364" cy="176" r="6"></circle>
+                  <text x="415" y="160" text-anchor="start">Tank Bund</text>
+                </g>
+
+                <g class="map-pin" data-corridor="golconda" tabindex="0" role="button" aria-label="Select Golconda Fort Environs">
+                  <circle class="pin-ring" cx="116" cy="282" r="17"></circle>
+                  <circle class="pin-core" cx="116" cy="282" r="6"></circle>
+                  <text x="116" y="314" text-anchor="middle">Golconda Fort</text>
+                </g>
+
+                <g class="map-pin" data-corridor="kundapally" tabindex="0" role="button" aria-label="Select Kundapally Northern Fringe">
+                  <circle class="pin-ring" cx="318" cy="86" r="17"></circle>
+                  <circle class="pin-core" cx="318" cy="86" r="6"></circle>
+                  <text x="318" y="58" text-anchor="middle">Kundapally Corridor</text>
+                </g>
+              </svg>
+
+              <div class="map-legend">
+                <span>Indicative schematic layout (not to navigation scale)</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>Select any marker to inspect its flora</span>
+              </div>
+            </div>
+
+            <aside class="survey-sheet" aria-live="polite">
+              <div class="corridor-list" role="group" aria-label="Quick corridor selector">
+                <button type="button" class="corridor-btn is-active" data-corridor="kbr" aria-pressed="true">KBR</button>
+                <button type="button" class="corridor-btn" data-corridor="ou" aria-pressed="false">Osmania Univ.</button>
+                <button type="button" class="corridor-btn" data-corridor="public" aria-pressed="false">Public Gardens</button>
+                <button type="button" class="corridor-btn" data-corridor="tankbund" aria-pressed="false">Tank Bund</button>
+                <button type="button" class="corridor-btn" data-corridor="golconda" aria-pressed="false">Golconda</button>
+                <button type="button" class="corridor-btn" data-corridor="kundapally" aria-pressed="false">Kundapally</button>
+              </div>
+
+              <div>
+                <p class="kicker" id="corridorZone" style="margin-bottom:6px;">West-Central Granite Ridge</p>
+                <h3 class="section-title" id="corridorName" style="font-size:1.55rem;">KBR National Park</h3>
+              </div>
+
+              <div class="survey-stats">
+                <div>
+                  <span class="survey-stat-label">Est. canopy cover</span>
+                  <span class="survey-stat-val" id="corridorCover">68%</span>
+                </div>
+                <div>
+                  <span class="survey-stat-label">Approximate footprint</span>
+                  <span class="survey-stat-val" id="corridorArea">1.42 km²</span>
+                </div>
+                <div>
+                  <span class="survey-stat-label">Elevation</span>
+                  <span class="survey-stat-val" id="corridorElevation">540 m</span>
+                </div>
+                <div>
+                  <span class="survey-stat-label">Dominant tree guild</span>
+                  <span style="display:block;margin-top:4px;font-size:0.9rem;color:var(--ink);font-weight:600;" id="corridorDominant">Banyan, Neem, Custard Apple</span>
+                </div>
+              </div>
+
+              <p style="margin:0;font-size:0.92rem;color:var(--ink-muted);">
+                <strong style="color:var(--ink);">Soil &amp; substrate:</strong>
+                <span id="corridorSoil"></span>
+              </p>
+              <p style="margin:0;font-size:0.96rem;line-height:1.65;color:var(--ink-body);" id="corridorNotes"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vertical Avenue Strata Cross-Section -->
+      <section class="strata-section" aria-labelledby="strataHeading">
+        <div class="wrap">
+          <p class="kicker">Vertical Ecology</p>
+          <h2 class="section-title" id="strataHeading">Layers of a healthy Hyderabad canopy</h2>
+          <p class="section-lead">Urban parks stay coolest when tall shade giants work alongside flowering mid-story trees, fruiting shrubs, and undisturbed leaf litter underneath.</p>
+
+          <div class="strata-layout">
+            <div class="strata-stack" role="group" aria-label="Canopy strata selector">
+              <button type="button" class="strata-band is-active" data-strata="emergent" aria-pressed="true">
+                <span class="strata-title">01. Emergent Canopy</span>
+                <span class="strata-height">14–22 m</span>
+              </button>
+              <button type="button" class="strata-band" data-strata="midstory" aria-pressed="false">
+                <span class="strata-title">02. Mid-Story Crown</span>
+                <span class="strata-height">7–14 m</span>
+              </button>
+              <button type="button" class="strata-band" data-strata="understory" aria-pressed="false">
+                <span class="strata-title">03. Understory &amp; Orchard</span>
+                <span class="strata-height">2–7 m</span>
+              </button>
+              <button type="button" class="strata-band" data-strata="litter" aria-pressed="false">
+                <span class="strata-title">04. Groundcover &amp; Leaf Litter</span>
+                <span class="strata-height">0–1 m</span>
+              </button>
+            </div>
+
+            <div class="strata-detail" aria-live="polite">
+              <p class="kicker mono-num" id="strataDetailHeight" style="margin-bottom:6px;">Typical band: 14–22 m</p>
+              <h3 class="section-title" id="strataDetailTitle" style="font-size:1.55rem;">Emergent Canopy</h3>
+              <p style="margin:14px 0 10px;font-size:0.94rem;color:var(--ink-muted);">
+                <strong style="color:var(--ink);">Signature species:</strong>
+                <span id="strataDetailExamples"></span>
+              </p>
+              <p style="margin:0;font-size:1rem;line-height:1.7;color:var(--ink-body);" id="strataDetailFunction"></p>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-top:44px;">
+            <table class="botanical-table">
+              <thead>
+                <tr>
+                  <th>Habitat Type</th>
+                  <th>Moisture Profile</th>
+                  <th>Key Role</th>
+                  <th>Best-Adapted Species</th>
+                  <th>Recommended Pit Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="leaf-fade-row">
+                  <td><strong>Granite Hillock</strong></td>
+                  <td>Dry · Fast-draining</td>
+                  <td>Prevents slope erosion</td>
+                  <td>Custard Apple, Neem, Peepal</td>
+                  <td class="num">1.2 × 1.2 m</td>
+                </tr>
+                <tr class="leaf-fade-row">
+                  <td><strong>Lake Bund / Tank Edge</strong></td>
+                  <td>Seasonal moist silt</td>
+                  <td>Filters monsoon runoff</td>
+                  <td>Arjun, Jamun, Palmyra Palm</td>
+                  <td class="num">1.5 × 1.5 m</td>
+                </tr>
+                <tr class="leaf-fade-row">
+                  <td><strong>Campus Boulevard</strong></td>
+                  <td>Moderate · Deep loam</td>
+                  <td>Continuous shade tunnel</td>
+                  <td>Rain Tree, Gulmohar, Tamarind</td>
+                  <td class="num">2.0 × 2.0 m</td>
+                </tr>
+                <tr class="leaf-fade-row">
+                  <td><strong>School Courtyard</strong></td>
+                  <td>Managed watering</td>
+                  <td>Play shade &amp; biodiversity</td>
+                  <td>Amaltas, Neem, Pongamia</td>
+                  <td class="num">1.5 × 1.5 m</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Field Walk Checklist (persisted in localStorage) -->
+      <section class="checklist-section" aria-labelledby="checklistHeading">
+        <div class="wrap">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;">
+            <div>
+              <p class="kicker">Field Walk Companion</p>
+              <h2 class="section-title" id="checklistHeading">Observation checklist for school walks</h2>
+              <p class="section-lead">Track what you spot in your neighbourhood or campus park. Progress saves automatically in your browser.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <span class="mono-num" id="checklistProgress" style="font-size:0.88rem;color:var(--neem);font-weight:600;">0 of 6 observations logged</span>
+              <button type="button" class="btn-quiet" id="resetChecklistBtn">Reset log</button>
+            </div>
+          </div>
+
+          <div class="checklist-grid" id="fieldChecklist">
+            <label class="check-item">
+              <input type="checkbox" value="banyan-prop" />
+              <span>
+                <strong>Spot a banyan aerial prop root</strong>
+                <span style="display:block;font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">Look for hanging woody strands descending from wide horizontal branches toward soil.</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="peepal-drip" />
+              <span>
+                <strong>Trace a peepal leaf drip tip</strong>
+                <span style="display:block;font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">Notice the slender tail-like point that lets monsoon raindrops drain swiftly off the blade.</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="amaltas-pod" />
+              <span>
+                <strong>Find a cylindrical amaltas seed pod</strong>
+                <span style="display:block;font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">Dark brown woody cylinders up to 45 cm long persist even after yellow blooms fade.</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="dbh-measure" />
+              <span>
+                <strong>Measure trunk girth at chest height</strong>
+                <span style="display:block;font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">Use a soft tape 1.37 m above ground and enter the measurement in the Shade Estimator.</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="rain-fold" />
+              <span>
+                <strong>Watch Rain Tree leaflets fold at dusk</strong>
+                <span style="display:block;font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">Visit near sunset or before heavy clouds to see tiny paired leaflets close together.</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" value="neem-pollinator" />
+              <span>
+                <strong>Log a pollinator or bird in a canopy</strong>
+                <span style="display:block;font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">Record sunbirds, parakeets, carpenter bees, or butterflies visiting blossoms or figs.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <a class="brand-mark" href="index.html">Trees of Hyderabad</a>
+          <nav class="footer-nav" aria-label="Footer navigation">
+            <a href="index.html">Botanical Index</a>
+            <a href="canopy.html">Canopy Atlas</a>
+            <a href="estimator.html">Shade Estimator</a>
+            <a href="about.html">About &amp; Credits</a>
+          </nav>
+        </div>
+
+        <div class="footer-credits-pair" aria-label="Project credits">
+          <div class="footer-credit-cell">CMR School, Kundapally</div>
+          <div class="footer-credit-cell">
+            <a class="footer-credit-link" href="https://oroindia.com" target="_blank" rel="noopener noreferrer">Powered by Oroindia.com</a>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>Botanical index &amp; educational field guide for Hyderabad's urban flora.</span>
+          <span>Equal partnership · Community &amp; student learning edition.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
